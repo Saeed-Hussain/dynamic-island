@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Isle06 Settings</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <button data-section="look" class="on">Appearance</button>
+  <button data-section="show">What to show</button>
+  <button data-section="behaviour">Behavior</button>
+  <button data-section="updates">Updates<i id="badge" hidden></i></button>
+</nav>
+<main>
+  <section id="look" class="on">
+    <h1>Appearance</h1>
+    <div class="card">
+      <div class="line"><label>Theme</label><div class="pick" data-key="theme"><button value="dark">Dark</button><button value="light">Light</button><button value="system">Match Windows</button></div></div>
+      <div class="line"><label>Background</label><div class="pick" data-key="look"><button value="solid">Solid</button><button value="glass">Transparent</button></div></div>
+      <div class="line" id="glass-line"><label for="glassOpacity">Transparency</label><input type="range" id="glassOpacity" data-invert min="15" max="95" step="5"><output></output></div>
+      <div class="line"><label>Accent color</label><div id="colours"></div></div>
+    </div>
+    <div class="card">
+      <div class="line"><label for="scale">Size</label><input type="range" id="scale" min="0.8" max="1.6" step="0.05"><output></output></div>
+      <div class="line"><label>Position</label><div class="pick" data-key="position"><button value="left">Left</button><button value="center">Center</button><button value="right">Right</button></div></div>
+      <div class="line"><label for="offsetY">Distance from top</label><input type="range" id="offsetY" min="0" max="60" step="1"><output></output></div>
+    </div>
+  </section>
+
+  <section id="show">
+    <h1>What to show</h1>
+    <div class="card" data-toggles>
+      <div class="line"><label for="clock">Clock and date</label><input type="checkbox" id="clock"></div>
+      <div class="line"><label for="clock24h">24-hour clock</label><input type="checkbox" id="clock24h"></div>
+      <div class="line"><label for="battery">Battery<small>With charging and low battery alerts</small></label><input type="checkbox" id="battery"></div>
+      <div class="line"><label for="music">Music</label><input type="checkbox" id="music"></div>
+      <div class="line"><label for="musicBars">Moving bars while music plays<small>Turn off for the lowest CPU use</small></label><input type="checkbox" id="musicBars"></div>
+      <div class="line"><label for="volume">Volume</label><input type="checkbox" id="volume"></div>
+      <div class="line"><label for="notifications">Notifications</label><input type="checkbox" id="notifications"></div>
+      <div class="line"><label for="privacy">Microphone and camera in use<small>Shows a dot, and which app is using them</small></label><input type="checkbox" id="privacy"></div>
+      <div class="line"><label for="systemLoad">CPU and RAM<small>And network speed, measured only while you look at them</small></label><input type="checkbox" id="systemLoad"></div>
+    </div>
+    <div class="card">
+      <div class="line"><label for="clipboard">Clipboard history<small>Kept in memory only. Copies that password managers mark as private are skipped.</small></label><input type="checkbox" id="clipboard"></div>
+      <div class="line"><label for="deviceAlerts">Headphones and speakers<small>Shows a message when the sound output changes</small></label><input type="checkbox" id="deviceAlerts"></div>
+    </div>
+    <div class="card">
+      <div class="line"><label for="city">Weather<small id="weather-text"></small></label><input type="text" id="city" placeholder="Your city" maxlength="80" spellcheck="false"></div>
+      <div class="line"><label>Temperature</label><div class="pick" data-key="unit"><button value="C">°C</button><button value="F">°F</button></div></div>
+    </div>
+    <div class="note" id="access" hidden>Windows is blocking access to notifications. <button id="allow">Open Windows settings</button></div>
+  </section>
+
+  <section id="behaviour">
+    <h1>Behavior</h1>
+    <div class="card">
+      <div class="line"><label for="startup">Start with Windows</label><input type="checkbox" id="startup"></div>
+      <div class="line"><label for="shortcut">Keyboard shortcut<small>Ctrl + Alt + Space opens search from anywhere</small></label><input type="checkbox" id="shortcut"></div>
+      <div class="line"><label for="doNotDisturb">Do not disturb<small>Hides notifications in the island</small></label><input type="checkbox" id="doNotDisturb"></div>
+      <div class="line"><label for="hideInFullscreen">Hide in full screen games and videos</label><input type="checkbox" id="hideInFullscreen"></div>
+    </div>
+    <div class="card">
+      <div class="line"><label>Search the web with</label><div class="pick" data-key="searchEngine"><button value="google">Google</button><button value="bing">Bing</button><button value="duckduckgo">DuckDuckGo</button></div></div>
+      <div class="line"><label for="focusMinutes">Focus time</label><input type="range" id="focusMinutes" min="5" max="90" step="5"><output></output></div>
+      <div class="line"><label for="breakMinutes">Break time</label><input type="range" id="breakMinutes" min="1" max="30" step="1"><output></output></div>
+    </div>
+    <div class="card">
+      <div class="line"><label for="hoverDelayMs">Open after hovering for</label><input type="range" id="hoverDelayMs" min="0" max="1000" step="50"><output></output></div>
+      <div class="line"><label for="notificationSeconds">Show notifications for</label><input type="range" id="notificationSeconds" min="2" max="20" step="1"><output></output></div>
+      <div class="line"><label for="volumePopupMs">Show volume for</label><input type="range" id="volumePopupMs" min="500" max="5000" step="250"><output></output></div>
+    </div>
+  </section>
+
+  <section id="updates">
+    <h1>Updates</h1>
+    <div class="card">
+      <div class="line"><label>Current version</label><b id="version"></b></div>
+      <div class="line"><label for="autoUpdate">Automatic updates<small id="auto-text"></small></label><input type="checkbox" id="autoUpdate"></div>
+    </div>
+    <div class="card" id="update-card">
+      <div class="line"><label><span id="u-title"></span><small id="u-text"></small></label><button id="u-action" class="primary"></button></div>
+      <div class="meter" id="u-meter"><div></div></div>
+    </div>
+  </section>
+</main>
+<script src="settings.js"></script>
+</body>
+</html>

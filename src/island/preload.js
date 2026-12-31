@@ -1,0 +1,25 @@
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+
+contextBridge.exposeInMainWorld('island', {
+  onMessage: (fn) => ipcRenderer.on('message', (_e, message) => fn(message)),
+  hit: (on) => ipcRenderer.send('hit', on),
+  shape: (width, height) => ipcRenderer.send('shape', width, height),
+  typing: (on) => ipcRenderer.send('typing', on),
+  copy: (text) => ipcRenderer.send('copy', text),
+  tasks: (list) => ipcRenderer.send('tasks', list),
+  shelf: (action, value) => ipcRenderer.send('shelf', action, value),
+  dropped: (files) => ipcRenderer.send('shelf', 'add', files.map((f) => webUtils.getPathForFile(f)).filter(Boolean)),
+  closed: () => ipcRenderer.send('closed'),
+  apps: () => ipcRenderer.send('apps'),
+  icons: (names) => ipcRenderer.send('icons', names),
+  launch: (kind, target) => ipcRenderer.send('launch', kind, target),
+  pins: (list) => ipcRenderer.send('pins', list),
+  pinFolder: () => ipcRenderer.send('pin-folder'),
+  sound: (action, value, key) => ipcRenderer.send('sound', action, value, key),
+  run: (name) => ipcRenderer.send('run', name),
+  menu: () => ipcRenderer.send('menu'),
+  beep: () => ipcRenderer.send('beep'),
+  settings: (section) => ipcRenderer.send('settings', section),
+  toggle: (name) => ipcRenderer.send('toggle', name),
+  command: (name, value) => ipcRenderer.send('command', name, value),
+});

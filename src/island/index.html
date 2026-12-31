@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:">
+<title>Isle06</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="pill">
+  <section id="idle">
+    <span class="dots"><i class="mic"></i><i class="cam"></i></span>
+    <div class="bars music"><i></i><i></i><i></i><i></i></div>
+    <span class="title music dim"></span>
+    <span class="countdown accent"></span>
+    <b class="time"></b>
+    <div class="battery"><span class="pct"></span><div class="cell"><div></div></div></div>
+  </section>
+
+  <section id="volume">
+    <span class="icon vol-icon"></span>
+    <div class="track"><div></div></div>
+    <span class="vol-num"></span>
+  </section>
+
+  <section id="chip"><span class="icon" id="chip-icon"></span><b id="chip-text"></b></section>
+
+  <section id="notify">
+    <div class="stripe"></div>
+    <div class="text">
+      <small id="n-app"></small>
+      <b id="n-title"></b>
+      <p id="n-body"></p>
+      <div class="row" id="n-actions"><button id="n-done">Done</button><button id="n-snooze">Snooze 10 min</button></div>
+    </div>
+  </section>
+
+  <section id="open">
+    <div class="tab" id="t-home">
+      <div class="row top">
+        <span class="time big"></span>
+        <span class="date"></span>
+        <div class="battery"><span class="pct"></span><div class="cell"><div></div></div></div>
+      </div>
+      <div class="row line weather"><b class="temp"></b><small id="weather"></small></div>
+      <div class="row line using"><span class="dots"><i class="mic"></i><i class="cam"></i></span><small id="using"></small></div>
+      <div id="song">
+        <div class="row song">
+          <div class="art"><img alt="" hidden><div class="bars"><i></i><i></i><i></i><i></i></div></div>
+          <div class="text"><b class="title"></b><small class="artist"></small></div>
+          <button class="icon" id="prev" aria-label="Previous">&#xE892;</button>
+          <button class="icon" id="play" aria-label="Play or pause"></button>
+          <button class="icon" id="next" aria-label="Next">&#xE893;</button>
+        </div>
+        <div class="row progress">
+          <small id="elapsed"></small>
+          <div class="track slider" id="seek"><div></div></div>
+          <small id="total"></small>
+        </div>
+      </div>
+      <div class="row sound">
+        <button class="icon vol-icon" id="mute" aria-label="Mute"></button>
+        <div class="track slider" id="level"><div></div></div>
+        <span class="vol-num"></span>
+      </div>
+      <div class="row timer" id="running">
+        <b class="countdown accent"></b><small id="phase"></small><span class="grow"></span>
+        <button id="add">+1 min</button><button id="pause">Pause</button><button id="cancel">Stop</button>
+      </div>
+    </div>
+
+    <div class="tab" id="t-search">
+      <input class="field" id="search" maxlength="300" placeholder="Open an app, do a sum, search the web" aria-label="Search" spellcheck="false">
+      <div class="list" id="results"></div>
+      <div class="files list" id="pins"></div>
+      <div class="row foot" id="pin-row"><small id="pin-hint"></small><span class="grow"></span><button id="pin-folder">Add a folder</button></div>
+    </div>
+
+    <div class="tab" id="t-sound">
+      <header><b>Sound</b></header>
+      <div class="list" id="sound-list"><div id="outputs"></div><div id="apps"></div><p class="empty" id="no-apps">No app is playing sound right now.</p></div>
+    </div>
+
+    <div class="tab" id="t-shelf">
+      <header><b>File shelf</b><span class="grow"></span><button id="shelf-all" draggable="true">Drag all</button><button id="shelf-clear">Clear</button></header>
+      <div class="files list" id="files"></div>
+      <p class="empty" id="shelf-empty">Drop files here to keep them at hand,<br>then drag them to any app or folder.</p>
+    </div>
+
+    <div class="tab" id="t-clip">
+      <header><b>Clipboard</b><span class="grow"></span><button id="clip-clear">Clear</button></header>
+      <div class="list" id="clips"></div>
+      <p class="empty" id="clip-empty"></p>
+    </div>
+
+    <div class="tab" id="t-tasks">
+      <header><b>To-do</b><small id="task-count"></small><span class="grow"></span><button id="task-clear">Remove done</button></header>
+      <input class="field" id="task-new" maxlength="300" placeholder="Add a task, or: call Ali tomorrow at 5pm" aria-label="New task" spellcheck="false">
+      <div class="list" id="tasks"></div>
+    </div>
+
+    <div class="tab" id="t-calendar">
+      <header><b id="month"></b><span class="grow"></span><button class="icon" id="m-prev" aria-label="Previous month">&#xE76B;</button><button id="m-today">Today</button><button class="icon" id="m-next" aria-label="Next month">&#xE76C;</button></header>
+      <div class="days" id="days"></div>
+    </div>
+
+    <div class="tab" id="t-controls">
+      <div class="row sound" id="bright-row">
+        <span class="icon fixed">&#xE706;</span>
+        <div class="track slider" id="bright"><div></div></div>
+        <span class="vol-num" id="bright-num"></span>
+      </div>
+      <div class="tiles">
+        <button id="c-mic"><i class="icon">&#xE720;</i><span>Mic on</span></button>
+        <button id="c-dnd"><i class="icon">&#xE708;</i><span>Do not disturb</span></button>
+        <button id="c-awake"><i class="icon">&#xEC32;</i><span>Stay awake</span></button>
+        <button id="c-shot"><i class="icon">&#xE722;</i><span>Screenshot</span></button>
+        <button id="c-lock"><i class="icon">&#xE72E;</i><span>Lock PC</span></button>
+        <button id="c-timer"><i class="icon">&#xE823;</i><span>Timer</span></button>
+        <button id="c-stopwatch"><i class="icon">&#xE916;</i><span>Stopwatch</span></button>
+        <button id="c-focus"><i class="icon">&#xF272;</i><span>Focus</span></button>
+      </div>
+      <div class="row timer" id="presets">
+        <button data-min="5">5 m</button><button data-min="10">10 m</button><button data-min="15">15 m</button><button data-min="30">30 m</button><button data-min="60">1 h</button>
+      </div>
+      <div class="row stats" id="load"><small id="s-cpu">CPU</small><small id="s-ram">RAM</small><small id="s-down"></small><small id="s-up"></small></div>
+    </div>
+
+    <nav>
+      <button class="icon" data-tab="home" title="Home" aria-label="Home">&#xE80F;</button>
+      <button class="icon" data-tab="search" title="Search and favorites" aria-label="Search and favorites">&#xE721;</button>
+      <button class="icon" data-tab="sound" title="Sound" aria-label="Sound">&#xE767;</button>
+      <button class="icon" data-tab="shelf" title="File shelf" aria-label="File shelf">&#xE8B7;<i class="count" id="shelf-count"></i></button>
+      <button class="icon" data-tab="clip" title="Clipboard" aria-label="Clipboard">&#xE8C8;</button>
+      <button class="icon" data-tab="tasks" title="To-do and reminders" aria-label="To-do and reminders">&#xE9D5;<i class="count" id="tasks-left"></i></button>
+      <button class="icon" data-tab="calendar" title="Calendar" aria-label="Calendar">&#xE787;</button>
+      <button class="icon" data-tab="controls" title="Controls" aria-label="Controls">&#xE9E9;</button>
+      <button class="icon" id="a-settings" title="Settings" aria-label="Settings">&#xE713;</button>
+    </nav>
+  </section>
+</main>
+<script src="reminders.js"></script>
+<script src="search.js"></script>
+<script src="renderer.js"></script>
+<script src="panels.js"></script>
+<script src="tools.js"></script>
+</body>
+</html>

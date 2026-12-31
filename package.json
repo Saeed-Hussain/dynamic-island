@@ -1,0 +1,88 @@
+{
+  "name": "isle06",
+  "productName": "Isle06",
+  "version": "1.2.0",
+  "private": true,
+  "description": "A light Dynamic Island for Windows",
+  "author": "Saeed Hussain",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:helper": "powershell -NoProfile -ExecutionPolicy Bypass -File native/build.ps1",
+    "test": "node test/run.js",
+    "build-win": "npm run build:helper && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win --publish never",
+    "release": "npm run build:helper && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.saeedhussain.isle06",
+    "productName": "Isle06",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Saeed-Hussain",
+        "repo": "dynamic-island-releases",
+        "releaseType": "release"
+      }
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "afterPack": "scripts/after-pack.js",
+    "electronLanguages": [
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/helper.exe",
+        "to": "helper.exe"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "requestedExecutionLevel": "asInvoker",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Isle06",
+      "deleteAppDataOnUninstall": false
+    },
+    "artifactName": "${productName}-Setup-${version}.${ext}"
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": ">7.8.5 <8"
+    }
+  }
+}
